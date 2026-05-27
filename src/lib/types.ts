@@ -1,0 +1,60 @@
+export type Listing = {
+  id: string;
+  title: string;
+  description: string;
+  apartmentName: string;
+  city: string;
+  state: string;
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  coverImageUrl: string | null;
+  monthlyRent: number;
+  totalRoommates: number;
+  availableFrom: string;
+  availableTo: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone: string | null;
+  furnished: boolean;
+  privateRoom: boolean;
+  amenities: string[];
+  createdAt: string;
+  updatedAt: string;
+  distanceMiles?: number;
+};
+
+export type ListingFilters = {
+  city?: string;
+  minRent?: number;
+  maxRent?: number;
+  maxRoommates?: number;
+  availableFrom?: string;
+  availableTo?: string;
+  furnished?: boolean;
+  privateRoom?: boolean;
+  internshipLat?: number;
+  internshipLng?: number;
+  radiusMiles?: number;
+  ids?: string[];
+};
+
+export type CreateListingInput = {
+  title: string;
+  description: string;
+  apartmentName: string;
+  city: string;
+  state: string;
+  address?: string;
+  coverImageUrl?: string;
+  monthlyRent: number;
+  totalRoommates: number;
+  availableFrom: string;
+  availableTo: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone?: string;
+  furnished: boolean;
+  privateRoom: boolean;
+  amenities: string[];
+};

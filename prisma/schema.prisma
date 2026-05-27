@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Listing {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  apartmentName  String
+  city           String
+  state          String   @default("CA")
+  address        String?
+  latitude       Float?
+  longitude      Float?
+  coverImageUrl  String?
+  monthlyRent    Int
+  totalRoommates Int
+  availableFrom  DateTime
+  availableTo    DateTime
+  contactName    String
+  contactEmail   String
+  contactPhone   String?
+  furnished      Boolean  @default(false)
+  privateRoom    Boolean  @default(true)
+  amenities      String   @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
